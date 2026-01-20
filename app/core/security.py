@@ -4,16 +4,21 @@ import jwt
 from datetime import datetime, timezone, timedelta
 from jwt.exceptions import InvalidTokenError
 from app.core.config import settings
+from pwdlib import PasswordHash
 
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+
+# pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+password_hashed = PasswordHash.recommended()
 
 
 def hashed_password(passward:str)->str:
-    return pwd_context.hash(passward)
+    return password_hashed.hash(passward)
 
 def verify_hashed_password(plain_password:str, hashed_password:str)->bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    return password_hashed.verify(plain_password, hashed_password)
 
 
 def create_access_token(email:str, username:str, role:str, expire_delta:Optional[timedelta]=None)-> str:
