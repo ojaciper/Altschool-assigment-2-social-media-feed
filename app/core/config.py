@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings
 
 class Setting(BaseSettings):
     PROJECT_NAME:str = "FastAPI Social media"
-    API_V1_STR:str = "/api/vi"
+    API_V1_STR:str = "/api/v1"
     
     
     #DB
