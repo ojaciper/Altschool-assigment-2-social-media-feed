@@ -1,3 +1,7 @@
 .env
 alembic.ini
 alembic
+.test.db
+.pytest_cache
+.coverage
+/venv
